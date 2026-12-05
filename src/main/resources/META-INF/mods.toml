@@ -1,0 +1,17 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[dependencies.taczaudit]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[mods]]
+modId = "taczaudit"
+version = "1.0.0"
+displayName = "TACZ Audit (C/S)"
+authors = "audit"
+description = "Dual-side verification tool for TACZ network issues. Client: exploit modules + click GUI. Server: authoritative state snapshot for audit feedback."

@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.taczaudit.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "remap": false,
+  "client": [
+    "MixinLocalPlayerAim",
+    "MixinLocalPlayerShoot",
+    "MixinCameraSetupEvent",
+    "MixinClientMessagePlayerAim",
+    "MixinLocalPlayerDraw"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

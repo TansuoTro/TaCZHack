@@ -1,0 +1,22 @@
+# Gradle build output
+.gradle/
+build/
+
+# Native CMake/VS build output (generated payload header lives here)
+build-native/
+
+# IDE
+.idea/
+*.iml
+.vs/
+.vscode/
+
+# Logs & temp
+*.log
+*.tmp
+dll_disasm.txt
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

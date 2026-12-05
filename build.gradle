@@ -1,0 +1,66 @@
+buildscript {
+    repositories {
+        mavenLocal()
+        maven { url = "https://plugins.gradle.org/m2/" }
+        maven { url = 'https://maven.minecraftforge.net' }
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        maven { url = uri("https://maven.aliyun.com/repository/public/") }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.77'
+        classpath group: 'org.spongepowered', name: 'mixingradle', version: '0.7-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+apply plugin: 'org.spongepowered.mixin'
+apply plugin: 'java'
+
+version = "1.0.0"
+group = "com.taczaudit"
+archivesBaseName = "tacz-audit-client"
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+mixin {
+    config "taczaudit.mixins.json"
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-47.3.19"
+    // 运行环境（Forge 1.20.1）已自带 JNA 5.12.1，这里只用于编译期签名对齐。
+    // 若打进 jar 会与环境 jna 模块发生 split-package 冲突（com.sun.jna 被两个模块 export）。
+    compileOnly files("${rootDir}/libs/jna-5.14.0.jar")
+}
+
+jar {
+    manifest {
+        attributes([
+                "Implementation-Title"  : project.name,
+                "Implementation-Version": project.version,
+                "MixinConfigs"          : "taczaudit.mixins.json"
+        ])
+    }
+    // stub 仅用于编译期签名对齐，运行时由真实 TACZ 提供，禁止打入 jar
+    exclude 'com/tacz/guns/**'
+
+    // JNA 由运行环境提供（5.12.1），jar 内禁止打包 com/sun/jna/**，否则 split-package 崩溃。
+    exclude 'com/sun/jna/**'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
